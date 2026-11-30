@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette B : Lucas Melon, architecte</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--nuit:#121416;--ardoise:#1d2125;--blanc:#fff;--brouillard:#b4bcc2;--trait:#383f45;--marge:clamp(20px,4vw,64px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--nuit);color:var(--blanc);font:400 19px/1.65 "Josefin Sans",system-ui,sans-serif}
+img{max-width:100%;display:block}
+img.absente{min-height:160px;background:var(--ardoise)}
+a{color:inherit}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3{font-weight:200;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,104px)}
+h2{font-size:clamp(30px,3.6vw,52px)}
+h3{font-size:24px;font-weight:300}
+p{margin:0 0 1em;max-width:64ch}
+
+header{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:18px var(--marge);background:linear-gradient(rgba(0,0,0,.75),transparent)}
+body:not([data-page="accueil"]) header{background:var(--nuit)}
+.marque{display:flex;align-items:center;gap:14px;text-decoration:none;font-size:20px;font-weight:400}
+.marque img{height:56px;filter:invert(1) brightness(1.15)}
+nav{display:flex;gap:36px}
+nav a{text-decoration:none;border-bottom:1px solid transparent;padding:4px 0}
+nav a:hover,nav a[aria-current]{border-color:#fff}
+.menu{display:none}
+main{min-height:100vh}
+section{padding:clamp(56px,7vw,112px) var(--marge)}
+.sous-entete{padding-top:150px}
+
+.diaporama{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:var(--ardoise)}
+.vue{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.1s,visibility 1.1s}
+.vue.active{opacity:1;visibility:visible}
+.vue>img{width:100%;height:100%;object-fit:cover}
+/* Image verticale : montrée entière */
+.vue.verticale>img{object-fit:contain}
+.diaporama::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.85));pointer-events:none}
+.titre{position:absolute;z-index:2;left:var(--marge);bottom:176px}
+.titre h1{margin:0}
+.titre p{margin:6px 0 0;font-size:clamp(18px,2vw,24px)}
+.cartel{position:absolute;z-index:2;right:var(--marge);bottom:176px;text-align:right}
+.cartel a{display:none;text-decoration:none;font-size:22px}
+.cartel a.active{display:block}
+.cartel a span{display:block;font-size:16px;color:#dfe3e6;border-bottom:1px solid #fff}
+.pellicule{position:absolute;z-index:2;left:var(--marge);right:var(--marge);bottom:52px;display:grid;grid-template-columns:repeat(7,1fr) auto;gap:8px}
+.pellicule button{border:0;padding:0;background:var(--ardoise);cursor:pointer;height:84px;opacity:.55;position:relative;color:#fff}
+.pellicule button img{width:100%;height:100%;object-fit:cover}
+.pellicule button.active{opacity:1}
+.pellicule button.active::before{content:"";position:absolute;left:0;right:0;top:-8px;height:2px;background:#fff}
+.pellicule .pause{background:none;border:1px solid #fff;opacity:1;font:15px "Josefin Sans",sans-serif;width:84px}
+
+.manifeste{display:grid;grid-template-columns:1fr 1fr;gap:var(--marge);align-items:end}
+.manifeste p{font-size:clamp(24px,2.6vw,38px);font-weight:200;line-height:1.35;margin:0}
+.bouton{display:inline-block;border:1px solid #fff;background:none;color:#fff;padding:13px 28px;font:400 17px "Josefin Sans",sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.bouton:hover{background:#fff;color:#000}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+
+.bandes a{position:relative;display:block;height:62vh;min-height:360px;overflow:hidden;background:var(--ardoise);margin-bottom:4px;text-decoration:none}
+.bandes img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.7);transition:filter .6s}
+.bandes a:hover img,.bandes a:focus-visible img{filter:none}
+.bandes div{position:absolute;left:var(--marge);right:var(--marge);bottom:30px;display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;text-shadow:0 1px 14px #000}
+.bandes h2{margin:0}
+.bandes p{margin:0}
+@media(hover:none){.bandes img{filter:brightness(.75)}}
+
+.ouverture{height:88vh;min-height:480px;position:relative;background:var(--ardoise)}
+.ouverture>img{width:100%;height:100%;object-fit:cover}
+.ouverture.verticale>img{object-fit:contain}
+.ouverture div{position:absolute;inset:auto 0 0;padding:100px var(--marge) 30px;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.ouverture h1{margin:0}
+.recit{display:grid;grid-template-columns:7fr 4fr;gap:var(--marge)}
+.recit .accroche{font-size:clamp(24px,2.4vw,34px);font-weight:200;line-height:1.35}
+dl{margin:0}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--trait)}
+dt{color:var(--brouillard)}dd{margin:0;text-align:right}
+figure{margin:0}
+figure button{border:0;padding:0;width:100%;display:block;cursor:zoom-in;background:var(--ardoise)}
+figcaption{font-size:15px;color:var(--brouillard);padding:6px var(--marge) 10px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.photos figure:nth-child(3n+1){grid-column:1/-1}
+.photos img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figure:nth-child(3n+1) img{aspect-ratio:16/9}
+.photos.hautes figure{grid-column:auto}
+.photos.hautes figure img{aspect-ratio:3/4}
+.dessins{display:grid;grid-auto-flow:column;grid-auto-columns:min(78vw,520px);gap:16px;overflow-x:auto;padding-bottom:16px}
+.dessins img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff}
+.dessins figcaption{padding-inline:0}
+.suivant{display:block;text-align:center;text-decoration:none;border-block:1px solid var(--trait);padding:64px var(--marge)}
+.suivant span{display:block;color:var(--brouillard)}
+.suivant b{font-size:clamp(34px,5vw,72px);font-weight:200}
+.suivant:hover{background:var(--ardoise)}
+
+.etapes{margin:0;padding:0;list-style:none;counter-reset:e}
+.etapes li{counter-increment:e;display:grid;grid-template-columns:100px 1fr 1.4fr;gap:24px;align-items:baseline;border-top:1px solid var(--trait);padding:30px 0}
+.etapes li::before{content:counter(e);font-size:58px;font-weight:200;line-height:1}
+.etapes h3,.etapes p{margin:0}
+.etapes p{color:var(--brouillard)}
+.clair{background:#fff;color:#14171a}
+.clair .bouton{border-color:#14171a;color:#14171a}
+.clair .bouton:hover{background:#14171a;color:#fff}
+.clair :focus-visible{outline-color:#14171a}
+.deux{display:grid;grid-template-columns:5fr 7fr;gap:var(--marge);align-items:start}
+.portrait{width:100%;max-width:378px}
+.parcours{list-style:none;margin:0;padding:0}
+.parcours li{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:16px 0;border-top:1px solid #cfd5d8}
+
+.formulaire{display:grid;gap:22px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{margin-bottom:10px}
+.choix input{position:absolute;opacity:0}
+.choix span{display:block;border:1px solid #98a2a9;padding:8px 20px;cursor:pointer}
+.choix input:checked+span{background:#14171a;color:#fff;border-color:#14171a}
+.choix input:focus-visible+span{outline:2px solid #14171a;outline-offset:2px}
+.formulaire label:not(.choix){display:grid;gap:4px}
+.formulaire input:not([type=radio]),textarea{font:400 18px "Josefin Sans",sans-serif;border:0;border-bottom:1px solid #6d777e;padding:10px 0;width:100%;background:transparent}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.formulaire .bouton{justify-self:start}
+.retour{margin:0;font-weight:400}
+.coordonnees a{display:block;font-size:clamp(22px,2.4vw,32px);font-weight:200;text-decoration:none;overflow-wrap:anywhere}
+.coordonnees a:hover{text-decoration:underline}
+.oeuvres{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:20px 0 28px}
+.oeuvres img{width:100%;aspect-ratio:1;object-fit:cover}
+.oeuvres figcaption{padding-inline:0}
+
+footer{border-top:1px solid var(--trait);padding:44px var(--marge) 70px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:16px;color:var(--brouillard)}
+footer a{margin-right:24px}
+body[data-page="accueil"] footer{border:0}
+
+.visionneuse{border:0;padding:56px 64px;width:100vw;height:100vh;max-width:100vw;max-height:100vh;background:#000;color:#fff}
+.visionneuse[open]{display:grid;place-items:center;grid-template-rows:1fr auto}
+.visionneuse img{max-height:calc(100vh - 150px);object-fit:contain}
+.visionneuse button{position:absolute;background:none;border:0;color:#fff;cursor:pointer;font:16px "Josefin Sans",sans-serif}
+.v-fermer{top:18px;right:24px}
+.v-prec,.v-suiv{top:50%;font-size:46px!important;padding:8px 16px}
+.v-prec{left:4px}.v-suiv{right:4px}
+
+@media(max-width:900px){
+  .manifeste,.recit,.deux{grid-template-columns:1fr}
+  .etapes li{grid-template-columns:60px 1fr}.etapes p{grid-column:2}
+  .oeuvres{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .menu{display:block;background:none;color:#fff;border:1px solid #fff;padding:7px 14px;font:16px "Josefin Sans",sans-serif}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:8px;background:var(--nuit);padding:20px var(--marge)}
+  .menu-ouvert nav{display:flex}
+  .photos,.duo{grid-template-columns:1fr}
+  .parcours li{grid-template-columns:1fr;gap:2px}
+  .pellicule{grid-template-columns:repeat(7,1fr) auto;gap:3px}
+  .pellicule button{height:44px}.pellicule .pause{width:56px;font-size:13px}
+  .titre{bottom:200px;right:var(--marge)}
+  .cartel{bottom:122px;left:var(--marge);right:auto;text-align:left}
+  .cartel a span{display:none}
+  .visionneuse{padding:56px 12px}
+}
+/* Changement de page : l'ancienne s'efface vers le haut, la nouvelle monte comme un rideau.
+   L'en-tête reste en place. */
+header{view-transition-name:entete}
+::view-transition-old(root){animation:sortie .45s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:entree .75s cubic-bezier(.7,0,.2,1) both;mix-blend-mode:normal}
+::view-transition-old(root),::view-transition-new(root){mix-blend-mode:normal}
+::view-transition-group(entete){z-index:2}
+@keyframes sortie{to{opacity:.25;transform:translateY(-80px)}}
+@keyframes entree{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="marque" href="#/"><img id="logo" alt=""><span>Lucas Melon Architecte</span></a>
+  <button class="menu" type="button" data-menu>Menu</button>
+  <nav aria-label="Menu principal"><a href="#/projets">Projets</a><a href="#/studio">Studio</a><a href="#/atelier">Atelier</a><a href="#/contact">Contact</a></nav>
+</header>
+<main id="app"></main>
+<footer id="pied"></footer>
+
+<script src="commun.js"></script>
+<script>
+const verticale = (p) => (p.id === "garibaldi" ? "verticale" : "");
+
+const services = () => `<section><h2>Du premier croquis à la réception des travaux</h2>
+  <ol class="etapes">${ETAPES.map(([t, d]) => `<li><h3>${t}</h3><p>${d}</p></li>`).join("")}</ol>
+  <p>Pour une rénovation, vous êtes aussi accompagné dans la recherche de primes.</p></section>`;
+
+const contact = (entete) => `<section class="clair ${entete ? "sous-entete" : ""}"><div class="deux">
+  <div class="coordonnees"><h2>Parlons de votre projet</h2><p>Logement, commerce ou projet mixte, en ${ZONE}.</p>
+    <a href="tel:${TEL.replace(/ /g, "")}">${TEL}</a><a href="mailto:${MAIL}">${MAIL}</a></div>
+  ${formulaire()}</div></section>`;
+
+demarrer({
+  "": () => `
+    <div class="diaporama" aria-roledescription="diaporama">
+      ${PROJETS.map((p, i) => `<div class="vue ${verticale(p)} ${i ? "" : "active"}">${img(p.photos[0], "Projet " + p.nom, "", true)}</div>`).join("")}
+      <div class="titre"><h1>Lucas Melon</h1><p>Architecte en ${ZONE}</p></div>
+      <div class="cartel">${PROJETS.map((p, i) => `<a class="${i ? "" : "active"}" href="#/projet/${p.id}">${p.nom}<span>Voir le projet</span></a>`).join("")}</div>
+      <div class="pellicule">${PROJETS.map((p, i) => `<button type="button" class="${i ? "" : "active"}" data-vue="${i}" aria-label="Afficher ${p.nom}">${img(p.photos[0], "")}</button>`).join("")}
+        <button type="button" class="pause">Pause</button></div>
+    </div>
+    <section class="manifeste"><p>Construire, rénover, transformer. Un projet dessiné pour son terrain et suivi jusqu’au bout du chantier.</p>
+      <div><a class="bouton" href="#/projets">Voir tous les projets</a></div></section>
+    ${services()}
+    ${contact()}`,
+  projets: () => `<section class="sous-entete"><h1>Projets</h1><p>Menés en collaboration avec le bureau TP-Architecture.</p></section>
+    <div class="bandes">${PROJETS.map((p) => `<a href="#/projet/${p.id}">${img(p.photos[0], "", "", true)}<div><h2>${p.nom}</h2><p>${p.type}${p.lieu ? " à " + p.lieu : ""}</p></div></a>`).join("")}</div>`,
+  projet: (id) => {
+    const i = Math.max(0, PROJETS.findIndex((p) => p.id === id)), p = PROJETS[i], s = PROJETS[(i + 1) % PROJETS.length];
+    return `<div class="ouverture ${verticale(p)}">${img(p.photos[0], p.nom, "", true)}<div><h1>${p.nom}</h1></div></div>
+      <section class="recit"><div><p class="accroche">${p.accroche}</p>${p.texte.map((t) => `<p>${t}</p>`).join("")}</div>
+        <div><dl><div><dt>Intervention</dt><dd>${p.type}</dd></div><div><dt>Programme</dt><dd>${p.usage}</dd></div>
+        ${p.lieu ? `<div><dt>Lieu</dt><dd>${p.lieu}</dd></div>` : ""}<div><dt>Bureau</dt><dd>TP-Architecture</dd></div></dl>
+        <div class="actions"><a class="bouton" href="#/contact">J’ai un projet similaire</a></div></div></section>
+      ${galerie(p.photos.length > 2 ? p.photos.slice(1) : p.photos, p.nom, p.id === "garibaldi" ? "photos hautes" : "photos")}
+      ${p.plans.length ? `<section><h2>Plans et coupes</h2>${galerie(p.plans, p.nom + ", plan", "dessins")}</section>` : ""}
+      <a class="suivant" href="#/projet/${s.id}"><span>Projet suivant</span><b>${s.nom}</b></a>`;
+  },
+  studio: () => `<section class="clair sous-entete"><div class="deux"><div><img class="portrait" src="${u("2025/10/avatar-photo2.jpg")}" alt="Lucas Melon"></div>
+      <div><h2>Lucas Melon, architecte</h2><p>Diplômé de La Cambre Horta, j’accompagne vos constructions neuves et vos rénovations, légères ou lourdes, pour du logement, du commerce ou les deux.</p>
+      <ul class="parcours">${PARCOURS.map(([a, t]) => `<li><b>${a}</b><span>${t}</span></li>`).join("")}</ul>
+      <div class="actions"><a class="bouton" href="#/contact">Parlons de votre projet</a></div></div></div></section>${services()}`,
+  atelier: () => `<section class="sous-entete"><h1>Atelier</h1><p>En parallèle de l’architecture : peinture, photographie et mobilier.</p></section>
+    ${ATELIER.map((a) => `<section><h2>${a.titre}</h2><p>${a.note}</p>${galerie(a.images, a.titre, "oeuvres")}<a class="bouton" href="#/contact">Demander un prix</a></section>`).join("")}`,
+  memoire: () => `<section class="sous-entete deux">${galerie([MEMOIRE.image], "Mémoire", "")}
+    <div><h2>${MEMOIRE.titre}</h2><p>${MEMOIRE.texte}</p><a class="bouton" href="https://l-melon.com/memoire/" target="_blank" rel="noopener">Lire sur le site actuel</a></div></section>`,
+  contact: () => contact(true),
+}, { transitions: true });
+
+/* Diaporama */
+let minuterie, courant = 0, enPause = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function aller(n) {
+  courant = n;
+  [".vue", ".cartel a", ".pellicule button[data-vue]"].forEach((sel) =>
+    document.querySelectorAll(sel).forEach((el, i) => el.classList.toggle("active", i === n)));
+}
+function relancer() {
+  clearInterval(minuterie);
+  const bouton = document.querySelector(".pause");
+  if (!bouton) return;
+  bouton.textContent = enPause ? "Lecture" : "Pause";
+  if (!enPause) minuterie = setInterval(() => aller((courant + 1) % PROJETS.length), 5500);
+}
+document.addEventListener("page", () => { courant = 0; relancer(); });
+document.addEventListener("click", (e) => {
+  const v = e.target.closest("[data-vue]");
+  if (v) { aller(Number(v.dataset.vue)); relancer(); }
+  if (e.target.closest(".pause")) { enPause = !enPause; relancer(); }
+});
+relancer();
+
+document.getElementById("logo").src = LOGO;
+document.getElementById("pied").innerHTML = `
+  <div><a href="tel:${TEL.replace(/ /g, "")}">${TEL}</a><a href="mailto:${MAIL}">${MAIL}</a></div>
+  <div><a href="#/memoire">Mémoire</a><a href="https://www.instagram.com/lucas_melon_/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/in/lucas-melon-31038424b/" target="_blank" rel="noopener">LinkedIn</a></div>`;
+</script>
+</body>
+</html>
